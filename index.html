@@ -7,13 +7,16 @@
     <title>Waxtaan — Redirection</title>
     <style>
         :root {
-            --bg: #050507;
-            --surface: rgba(255, 255, 255, 0.04);
-            --border: rgba(255, 255, 255, 0.08);
-            --text: #f5f5f7;
-            --muted: #8e8e98;
-            --accent: #a78bfa;
-            --accent-2: #38bdf8;
+            --bg: #040907;
+            --glass-bg: rgba(12, 26, 20, 0.56);
+            --glass-highlight: rgba(255, 255, 255, 0.16);
+            --border: rgba(52, 211, 153, 0.22);
+            --text: #f3fbf7;
+            --muted: #93b3a4;
+            --green: #10b981;
+            --green-bright: #34d399;
+            --green-mint: #6ee7b7;
+            --green-deep: #059669;
         }
 
         * {
@@ -24,7 +27,9 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), transparent 55%),
+                var(--bg);
             color: var(--text);
             min-height: 100vh;
             display: flex;
@@ -39,11 +44,11 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+                linear-gradient(rgba(52, 211, 153, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(52, 211, 153, 0.045) 1px, transparent 1px);
             background-size: 48px 48px;
-            mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
-            -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+            mask-image: radial-gradient(circle at center, black 22%, transparent 74%);
+            -webkit-mask-image: radial-gradient(circle at center, black 22%, transparent 74%);
             animation: gridDrift 12s linear infinite;
             pointer-events: none;
         }
@@ -58,31 +63,32 @@
             }
         }
 
-        /* Orbes lumineux motion design */
+        /* Orbes lumineux verts */
         .orb {
             position: absolute;
             border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.45;
+            filter: blur(95px);
+            opacity: 0.5;
             pointer-events: none;
-            animation: float 6s ease-in-out infinite alternate;
+            animation: float 6.5s ease-in-out infinite alternate;
         }
 
         .orb-1 {
-            width: 340px;
-            height: 340px;
-            background: radial-gradient(circle, var(--accent), transparent 70%);
-            top: 15%;
-            left: 20%;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, var(--green), transparent 70%);
+            top: 12%;
+            left: 18%;
         }
 
         .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, var(--accent-2), transparent 70%);
-            bottom: 15%;
-            right: 20%;
-            animation-delay: -3s;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, var(--green-mint), transparent 70%);
+            bottom: 12%;
+            right: 18%;
+            opacity: 0.34;
+            animation-delay: -3.2s;
         }
 
         @keyframes float {
@@ -95,22 +101,57 @@
             }
         }
 
-        /* Carte centrale */
+        /* Carte Glassmorphism */
         .card {
             position: relative;
             z-index: 2;
             width: min(92vw, 420px);
             padding: 40px 32px;
-            border-radius: 28px;
-            background: var(--surface);
+            border-radius: 30px;
+            background: linear-gradient(160deg,
+                    rgba(255, 255, 255, 0.09) 0%,
+                    var(--glass-bg) 38%,
+                    rgba(4, 15, 11, 0.78) 100%);
             border: 1px solid var(--border);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            backdrop-filter: blur(28px) saturate(160%);
+            -webkit-backdrop-filter: blur(28px) saturate(160%);
             text-align: center;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+            box-shadow:
+                0 28px 90px rgba(0, 0, 0, 0.72),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 1px 0 var(--glass-highlight) inset,
+                0 0 60px rgba(16, 185, 129, 0.14);
             animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
             transform: translateY(20px) scale(0.97);
+            overflow: hidden;
+        }
+
+        /* Reflet de verre diagonal animé */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -40% -60%;
+            background: linear-gradient(115deg,
+                    transparent 38%,
+                    rgba(110, 231, 183, 0.09) 48%,
+                    rgba(255, 255, 255, 0.16) 50%,
+                    transparent 60%);
+            transform: translateX(-55%);
+            animation: glassShine 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glassShine {
+
+            0%,
+            65% {
+                transform: translateX(-55%);
+            }
+
+            100% {
+                transform: translateX(65%);
+            }
         }
 
         @keyframes cardIn {
@@ -123,22 +164,26 @@
         /* Anneau SVG de compte à rebours (3s) */
         .loader-wrap {
             position: relative;
-            width: 88px;
-            height: 88px;
+            width: 92px;
+            height: 92px;
             margin: 0 auto 24px;
             display: grid;
             place-items: center;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.07);
+            box-shadow: inset 0 0 24px rgba(52, 211, 153, 0.14);
         }
 
         .loader-wrap svg {
             position: absolute;
             inset: 0;
             transform: rotate(-90deg);
+            filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.45));
         }
 
         .ring-bg {
             fill: none;
-            stroke: rgba(255, 255, 255, 0.08);
+            stroke: rgba(110, 231, 183, 0.14);
             stroke-width: 4;
         }
 
@@ -163,10 +208,12 @@
         }
 
         .count-number {
-            font-size: 28px;
+            position: relative;
+            z-index: 1;
+            font-size: 29px;
             font-weight: 700;
             letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #fff, var(--accent));
+            background: linear-gradient(135deg, #ffffff, var(--green-mint));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: pulse 1s ease-in-out infinite;
@@ -182,7 +229,7 @@
 
             50% {
                 transform: scale(1.12);
-                opacity: 0.85;
+                opacity: 0.88;
             }
         }
 
@@ -190,16 +237,17 @@
         .badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
+            gap: 7px;
+            padding: 6px 13px;
             border-radius: 999px;
-            background: rgba(167, 139, 250, 0.12);
-            border: 1px solid rgba(167, 139, 250, 0.25);
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            backdrop-filter: blur(10px);
             font-size: 11px;
             font-weight: 600;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.07em;
             text-transform: uppercase;
-            color: var(--accent);
+            color: var(--green-mint);
             margin-bottom: 14px;
         }
 
@@ -207,12 +255,12 @@
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 8px var(--accent);
+            background: var(--green-bright);
+            box-shadow: 0 0 10px var(--green-bright);
         }
 
         h1 {
-            font-size: 28px;
+            font-size: 29px;
             font-weight: 700;
             letter-spacing: -0.03em;
             margin-bottom: 8px;
@@ -221,16 +269,22 @@
         p {
             font-size: 14px;
             color: var(--muted);
-            line-height: 1.5;
+            line-height: 1.55;
             margin-bottom: 24px;
         }
 
-        /* Barre de progression fluide */
+        p strong {
+            color: var(--green-mint);
+            font-weight: 600;
+        }
+
+        /* Barre de progression glass */
         .bar-track {
             width: 100%;
-            height: 4px;
+            height: 6px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(52, 211, 153, 0.16);
             overflow: hidden;
             margin-bottom: 22px;
         }
@@ -239,7 +293,8 @@
             height: 100%;
             width: 0%;
             border-radius: 999px;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            background: linear-gradient(90deg, var(--green-deep), var(--green-bright), var(--green-mint));
+            box-shadow: 0 0 16px rgba(52, 211, 153, 0.55);
             animation: fillBar 3s linear forwards;
         }
 
@@ -253,32 +308,40 @@
             }
         }
 
-        /* Bouton manuel */
+        /* Bouton glass vert */
         .btn {
+            position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 100%;
             padding: 13px 18px;
-            border-radius: 14px;
-            background: #ffffff;
-            color: #050507;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.92), rgba(5, 150, 105, 0.92));
+            border: 1px solid rgba(167, 243, 208, 0.45);
+            color: #03130c;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+            box-shadow:
+                0 10px 30px rgba(16, 185, 129, 0.35),
+                0 1px 0 rgba(255, 255, 255, 0.4) inset;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            opacity: 0.92;
+            filter: brightness(1.06);
+            box-shadow:
+                0 14px 36px rgba(52, 211, 153, 0.48),
+                0 1px 0 rgba(255, 255, 255, 0.5) inset;
         }
 
         /* Transition de sortie avant redirection */
         body.leaving .card {
             opacity: 0;
             transform: scale(1.04);
-            filter: blur(10px);
+            filter: blur(12px);
             transition: all 0.35s ease;
         }
     </style>
@@ -291,15 +354,15 @@
 
     <main class="card">
         <div class="loader-wrap">
-            <svg viewBox="0 0 88 88">
+            <svg viewBox="0 0 92 92">
                 <defs>
                     <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#a78bfa" />
-                        <stop offset="100%" stop-color="#38bdf8" />
+                        <stop offset="0%" stop-color="#34d399" />
+                        <stop offset="100%" stop-color="#a7f3d0" />
                     </linearGradient>
                 </defs>
-                <circle class="ring-bg" cx="44" cy="44" r="40" />
-                <circle class="ring-progress" cx="44" cy="44" r="40" />
+                <circle class="ring-bg" cx="46" cy="46" r="40" />
+                <circle class="ring-progress" cx="46" cy="46" r="40" />
             </svg>
             <span class="count-number" id="countdown">3</span>
         </div>
