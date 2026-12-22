@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waxtaan a déménagé — waxtaan.net</title>
+  <meta name="robots" content="noindex,follow" />
+  <link rel="canonical" href="https://waxtaan.net/" />
+  <style>
+    :root {
+      --bg: #08090a;
+      --card: #121517;
+      --border: #22282c;
+      --text: #f3f5f6;
+      --muted: #9aa5ad;
+      --accent: #10b981;
+      --accent-hover: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.14), transparent 55%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(16,185,129,0.12);
+      border: 1px solid rgba(16,185,129,0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; }
+    p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .domain {
+      display: inline-block;
+      color: var(--text);
+      font-weight: 600;
+      background: #0b0d0f;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #04130d;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .meta { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">Nouvelle adresse officielle</div>
+    <h1>Waxtaan est désormais sur waxtaan.net</h1>
+    <p>L'ancien lien n'est plus utilisé. Clique ci-dessous pour continuer tes discussions sans compte.</p>
+    <div class="domain" id="target-label">waxtaan.net</div>
+    <a class="btn" id="go-btn" href="https://waxtaan.net/">Continuer vers waxtaan.net →</a>
+    <div class="meta" id="countdown">Redirection automatique dans 5 s…</div>
+  </main>
+
+  <script>
+    const TARGET_ORIGIN = "https://waxtaan.net";
+    const dest = new URL(TARGET_ORIGIN);
+    dest.pathname = window.location.pathname || "/";
+    dest.search = window.location.search || "";
+
+    const btn = document.getElementById("go-btn");
+    const label = document.getElementById("target-label");
+    const cd = document.getElementById("countdown");
+
+    btn.href = dest.toString();
+    label.textContent = dest.host + (dest.pathname !== "/" ? dest.pathname : "");
+
+    let seconds = 5;
+    const timer = setInterval(() => {
+      seconds -= 1;
+      if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.replace(dest.toString());
+        return;
+      }
+      cd.textContent = `Redirection automatique dans ${seconds} s…`;
+    }, 1000);
+  </script>
+</body>
+</html>
