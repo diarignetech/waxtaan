@@ -1,114 +1,341 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Waxtaan a déménagé — waxtaan.net</title>
-  <meta name="robots" content="noindex,follow" />
-  <link rel="canonical" href="https://waxtaan.net/" />
-  <style>
-    :root {
-      --bg: #08090a;
-      --card: #121517;
-      --border: #22282c;
-      --text: #f3f5f6;
-      --muted: #9aa5ad;
-      --accent: #10b981;
-      --accent-hover: #059669;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.14), transparent 55%), var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--accent);
-      background: rgba(16,185,129,0.12);
-      border: 1px solid rgba(16,185,129,0.28);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; }
-    p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.5; }
-    .domain {
-      display: inline-block;
-      color: var(--text);
-      font-weight: 600;
-      background: #0b0d0f;
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--accent);
-      color: #04130d;
-      font-weight: 700;
-      font-size: 16px;
-      text-decoration: none;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .meta { margin-top: 14px; font-size: 13px; color: var(--muted); }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waxtaan — Redirection</title>
+    <style>
+        :root {
+            --bg: #050507;
+            --surface: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #f5f5f7;
+            --muted: #8e8e98;
+            --accent: #a78bfa;
+            --accent-2: #38bdf8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Grille subtile animée */
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 75%);
+            animation: gridDrift 12s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridDrift {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(48px);
+            }
+        }
+
+        /* Orbes lumineux motion design */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.45;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, var(--accent), transparent 70%);
+            top: 15%;
+            left: 20%;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-2), transparent 70%);
+            bottom: 15%;
+            right: 20%;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(28px, -24px) scale(1.12);
+            }
+        }
+
+        /* Carte centrale */
+        .card {
+            position: relative;
+            z-index: 2;
+            width: min(92vw, 420px);
+            padding: 40px 32px;
+            border-radius: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            text-align: center;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+            animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px) scale(0.97);
+        }
+
+        @keyframes cardIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Anneau SVG de compte à rebours (3s) */
+        .loader-wrap {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 24px;
+            display: grid;
+            place-items: center;
+        }
+
+        .loader-wrap svg {
+            position: absolute;
+            inset: 0;
+            transform: rotate(-90deg);
+        }
+
+        .ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 4;
+        }
+
+        .ring-progress {
+            fill: none;
+            stroke: url(#grad);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 0;
+            animation: countdownRing 3s linear forwards;
+        }
+
+        @keyframes countdownRing {
+            from {
+                stroke-dashoffset: 0;
+            }
+
+            to {
+                stroke-dashoffset: 251.2;
+            }
+        }
+
+        .count-number {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.12);
+                opacity: 0.85;
+            }
+        }
+
+        /* Badge & texte */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(167, 139, 250, 0.12);
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        /* Barre de progression fluide */
+        .bar-track {
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            animation: fillBar 3s linear forwards;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Bouton manuel */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 14px;
+            background: #ffffff;
+            color: #050507;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        /* Transition de sortie avant redirection */
+        body.leaving .card {
+            opacity: 0;
+            transform: scale(1.04);
+            filter: blur(10px);
+            transition: all 0.35s ease;
+        }
+    </style>
 </head>
+
 <body>
-  <main class="card">
-    <div class="badge">Nouvelle adresse officielle</div>
-    <h1>Waxtaan est désormais sur waxtaan.net</h1>
-    <p>L'ancien lien n'est plus utilisé. Clique ci-dessous pour continuer tes discussions sans compte.</p>
-    <div class="domain" id="target-label">waxtaan.net</div>
-    <a class="btn" id="go-btn" href="https://waxtaan.net/">Continuer vers waxtaan.net →</a>
-    <div class="meta" id="countdown">Redirection automatique dans 5 s…</div>
-  </main>
+    <div class="grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
 
-  <script>
-    const TARGET_ORIGIN = "https://waxtaan.net";
-    const dest = new URL(TARGET_ORIGIN);
-    dest.pathname = window.location.pathname || "/";
-    dest.search = window.location.search || "";
+    <main class="card">
+        <div class="loader-wrap">
+            <svg viewBox="0 0 88 88">
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#a78bfa" />
+                        <stop offset="100%" stop-color="#38bdf8" />
+                    </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="44" cy="44" r="40" />
+                <circle class="ring-progress" cx="44" cy="44" r="40" />
+            </svg>
+            <span class="count-number" id="countdown">3</span>
+        </div>
 
-    const btn = document.getElementById("go-btn");
-    const label = document.getElementById("target-label");
-    const cd = document.getElementById("countdown");
+        <div class="badge"><span class="dot"></span> Nouvelle adresse</div>
+        <h1>Waxtaan</h1>
+        <p>On t'emmène vers la nouvelle version.<br />Redirection instantanée…</p>
 
-    btn.href = dest.toString();
-    label.textContent = dest.host + (dest.pathname !== "/" ? dest.pathname : "");
+        <div class="bar-track">
+            <div class="bar-fill"></div>
+        </div>
 
-    let seconds = 5;
-    const timer = setInterval(() => {
-      seconds -= 1;
-      if (seconds <= 0) {
-        clearInterval(timer);
-        window.location.replace(dest.toString());
-        return;
-      }
-      cd.textContent = `Redirection automatique dans ${seconds} s…`;
-    }, 1000);
-  </script>
+        <a class="btn" id="direct-link" href="https://waxtan.vercel.app">
+            Y aller maintenant →
+        </a>
+    </main>
+
+    <script>
+        const TARGET_URL = "https://waxtan.vercel.app";
+        let seconds = 3;
+        const countEl = document.getElementById("countdown");
+        document.getElementById("direct-link").href = TARGET_URL;
+
+        const timer = setInterval(() => {
+            seconds--;
+            if (seconds > 0) {
+                countEl.textContent = seconds;
+            } else {
+                clearInterval(timer);
+                document.body.classList.add("leaving");
+                setTimeout(() => {
+                    window.location.replace(TARGET_URL);
+                }, 200);
+            }
+        }, 1000);
+    </script>
 </body>
+
 </html>
